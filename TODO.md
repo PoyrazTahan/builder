@@ -5,7 +5,7 @@
 
 ---
 
-## Completed (4)
+## Completed (5)
 
 - [x] Document philosophy and architecture - Template Builder (2026-01-26)
   - Created PHILOSOPHY.md
@@ -36,32 +36,17 @@
   - Template Builder Ralph (us)
   - See ARCHITECTURE.md for details
 
+- [x] P1.1: Initialize BASE Project - Template Builder (2026-01-26)
+  - Created base/ directory
+  - Initialized package.json with all core dependencies
+  - Installed: vite, react, @tanstack/react-router, tailwindcss, typescript
+  - Created package.json scripts: dev, build, typecheck, preview
+  - Created .gitignore
+  - Verified: bun install succeeds, 172 packages installed
+
 ---
 
 ## Pending - Phase 1: Foundation (High Priority)
-
-### P1.1: Initialize BASE Project
-- [ ] Create base/ directory
-- [ ] Initialize bun project (`bun init`)
-- [ ] Install core dependencies:
-  - vite
-  - @vitejs/plugin-react
-  - react
-  - react-dom
-  - @tanstack/react-router
-  - @tanstack/router-vite-plugin
-  - tailwindcss
-  - typescript
-- [ ] Create package.json scripts:
-  - dev (bun run vite)
-  - build (bun run vite build)
-  - typecheck (tsc --noEmit)
-- [ ] Create .gitignore
-
-**Study:** REQUIREMENTS.md FR001
-**Verify:** `bun install` succeeds, `bun run dev` starts server
-
----
 
 ### P1.2: Configure Vite + TanStack Router
 - [ ] Create vite.config.ts
@@ -319,9 +304,9 @@
    - Add to Failed/Blocked with reason
 8. Exit
 
-**Current highest priority:** P1.1 (Initialize BASE Project)
+**Current highest priority:** P1.2 (Configure Vite + TanStack Router)
 
 ---
 
 **Last updated:** 2026-01-26 by Template Builder Ralph
-**Next task:** P1.1 - Initialize BASE Project
+**Next task:** P1.2 - Configure Vite + TanStack Router

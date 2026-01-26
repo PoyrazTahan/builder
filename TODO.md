@@ -5,258 +5,264 @@
 
 ---
 
-## Completed (6)
+## How This TODO Works (Ralph Loop)
 
-- [x] Document philosophy and architecture - Template Builder (2026-01-26)
-  - Created PHILOSOPHY.md
-  - Created ARCHITECTURE.md
-  - Created DECISIONS.md
-  - Created REQUIREMENTS.md
-  - Created README.md
-  - Created TODO.md (this file)
+**Each Ralph spawns fresh with no memory.** Pick ONE task you judge most important.
 
-- [x] Define tech stack - Template Builder (2026-01-26)
-  - Package Manager: Bun
-  - Bundler: Vite
-  - Router: TanStack Router
-  - Styling: Tailwind CSS
-  - Components: Shadcn UI
-  - See DECISIONS.md for rationale
+### Process:
+1. Read this TODO.md
+2. `ls specs/` to see what specs exist
+3. Look at Pending tasks in current phase
+4. Check `Requires:` field - skip tasks with unmet dependencies
+5. Pick ONE unblocked task you judge most foundational/important
+6. Read any specs in `Study:` field
+7. Implement
+8. Run validation in `Verify:` field
+9. If pass → git commit + move task to Completed
+10. If fail → add to Failed/Blocked with reason
+11. Exit (die)
 
-- [x] Clarify scope and approach - Template Builder (2026-01-26)
-  - Simple landing pages (1-3 pages)
-  - Hybrid: Bash assembly + Ralph customization
-  - Full features over token minimization
-  - SPA framework (React/Vite)
-
-- [x] Design multi-agent architecture - Template Builder (2026-01-26)
-  - Architect Agent (translator/planner)
-  - Implementer Ralph (atomic executor)
-  - Spec Builder Ralph (on-demand spec generator)
-  - Template Builder Ralph (us)
-  - See ARCHITECTURE.md for details
-
-- [x] P1.1: Initialize BASE Project - Template Builder (2026-01-26)
-  - Created base/ directory
-  - Initialized package.json with all core dependencies
-  - Installed: vite, react, @tanstack/react-router, tailwindcss, typescript
-  - Created package.json scripts: dev, build, typecheck, preview
-  - Created .gitignore
-  - Verified: bun install succeeds, 172 packages installed
-
-- [x] P1.2: Configure Vite + TanStack Router - Template Builder (2026-01-26)
-  - Created vite.config.ts with TanStack Router plugin (before React plugin)
-  - Created tsconfig.json and tsconfig.node.json with proper config
-  - Created src/routes/__root.tsx and src/routes/index.tsx
-  - Created src/main.tsx and index.html
-  - Verified: routeTree.gen.ts auto-generates on dev server start
-  - Verified: typecheck passes, build succeeds
-  - Verified: Adding new route triggers auto-regeneration
+### Decision Framework:
+- **No strict order** - you decide what's most important
+- **Dependencies are hard blockers** - don't skip them
+- **Phase 1 before Phase 2** - foundation before templates
+- **Check codebase state** - `ls src/` to see what exists
 
 ---
 
-## Pending - Phase 1: Foundation (High Priority)
+## Completed
+
+- [x] Document philosophy and architecture (2026-01-26)
+  - Created PHILOSOPHY.md, ARCHITECTURE.md, DECISIONS.md, REQUIREMENTS.md, README.md
+
+- [x] Define tech stack (2026-01-26)
+  - Bun, Vite, TanStack Router, Tailwind CSS, Shadcn UI
+
+- [x] Clarify scope and approach (2026-01-26)
+  - Simple landing pages (1-3 pages), hybrid bash + Ralph, SPA framework
+
+- [x] Design multi-agent architecture (2026-01-26)
+  - Architect, Implementer Ralph, Spec Builder Ralph, Template Builder Ralph
+
+- [x] Initialize BASE Project (2026-01-26)
+  - package.json with all deps, .gitignore, bun install verified
+
+- [x] Configure Vite + TanStack Router (2026-01-26)
+  - vite.config.ts, tsconfig files, __root.tsx, index.tsx, main.tsx
+  - routeTree.gen.ts auto-generates, typecheck passes, build succeeds
 
 ---
 
-### P1.3: Set Up Tailwind CSS
-- [ ] Install tailwindcss
+## Pending - Phase 1: Foundation
+
+Tasks in this phase have no strict order. Pick based on dependencies and your judgment.
+
+---
+
+### Set Up Tailwind CSS
+Configure Tailwind for utility-first styling.
+
 - [ ] Create tailwind.config.js
 - [ ] Create postcss.config.js
 - [ ] Add Tailwind directives to main CSS
-- [ ] Test utility classes work
+- [ ] Import CSS in main.tsx
+- [ ] Test utility classes render
 
-**Study:** DECISIONS.md D007
-**Verify:** `className="bg-blue-500"` applies blue background
+**Requires:** Vite configured ✓
+**Study:** specs/DECISIONS.md D007
+**Verify:** `className="bg-blue-500"` applies blue background in browser
 
 ---
 
-### P1.4: Create Design Token System
+### Create Design Token System
+CSS variables for theming (colors, typography, spacing, etc).
+
 - [ ] Create src/styles/tokens.css
-- [ ] Define base tokens:
-  - Colors (primary, secondary, accent, neutral)
-  - Typography (fonts, sizes)
-  - Spacing (density multiplier)
-  - Borders (radius)
-  - Shadows
-- [ ] Integrate with Tailwind via @theme
-- [ ] Create dark mode tokens
-- [ ] Test token changes affect all components
+- [ ] Define tokens: colors, typography, spacing, borders, shadows
+- [ ] Integrate with Tailwind via @theme directive
+- [ ] Add dark mode tokens
+- [ ] Test token changes propagate
 
-**Study:** REQUIREMENTS.md FR003, DECISIONS.md D007
-**Verify:** Changing `--color-primary` updates all components
+**Requires:** Tailwind CSS configured
+**Study:** specs/REQUIREMENTS.md FR003, specs/DECISIONS.md D007
+**Verify:** Changing `--color-primary` in tokens.css updates components
 
 ---
 
-### P1.5: Set Up Routing Structure
-- [ ] Create src/routes/ directory
-- [ ] Create __root.tsx (root layout)
-- [ ] Create index.tsx (home page)
-- [ ] Create dev/ subdirectory
-- [ ] Create dev/index.tsx (dev routes list)
-- [ ] Test routes work
+### Set Up Development Routes
+Create /dev routes for isolated component development.
 
-**Study:** REQUIREMENTS.md FR002, ARCHITECTURE.md (Isolation Route Pattern)
-**Verify:** Navigate to /, /dev, routes render
+- [ ] Create routes/dev/ directory
+- [ ] Create routes/dev/index.tsx (lists all dev routes)
+- [ ] Ensure dev routes auto-generate in routeTree
 
----
-
-### P1.6: Create Development Isolation Routes
-- [ ] Create routes/dev/hero.tsx (hero preview)
-- [ ] Create routes/dev/features.tsx (features preview)
-- [ ] Create routes/dev/button.tsx (button preview)
-- [ ] Create routes/dev/card.tsx (card preview)
-- [ ] Add navigation between dev routes
-- [ ] Test isolation works
-
-**Study:** REQUIREMENTS.md FR002, DECISIONS.md D008
-**Verify:** /dev/hero shows only hero, no other content
+**Requires:** TanStack Router configured ✓
+**Study:** specs/PHILOSOPHY.md (Isolation as Core Principle), specs/ARCHITECTURE.md
+**Verify:** Navigate to /dev, see list of dev routes
 
 ---
 
-### P1.7: Set Up i18n Structure
+### Create i18n Structure
+JSON-based content system for future localization.
+
 - [ ] Create src/lang/ directory
-- [ ] Create lang/en.json (English content)
-- [ ] Create lang/fr.json (empty, for future)
-- [ ] Create lang/es.json (empty, for future)
-- [ ] Create content loader (useContent hook)
-- [ ] Add example content to en.json
-- [ ] Test content loads correctly
+- [ ] Create lang/en.json with example content
+- [ ] Create lang/fr.json (empty placeholder)
+- [ ] Create lang/es.json (empty placeholder)
+- [ ] Create useContent hook or content loader
+- [ ] Test content loads in component
 
-**Study:** REQUIREMENTS.md FR004, DECISIONS.md D005, D010
-**Verify:** Components display content from lang/en.json
+**Requires:** React configured ✓
+**Study:** specs/PHILOSOPHY.md (i18n Analogy), specs/DECISIONS.md D005, D010
+**Verify:** Component displays text from lang/en.json
 
 ---
 
-### P1.8: Install Shadcn UI
-- [ ] Install Shadcn CLI
-- [ ] Initialize Shadcn (`bunx shadcn-ui@latest init`)
+### Install Shadcn UI
+Copy-paste component library that respects design tokens.
+
+- [ ] Run `bunx shadcn@latest init`
 - [ ] Configure components path (src/components/ui/)
-- [ ] Add first components:
-  - button
-  - card
-  - input
+- [ ] Add button, card, input components
 - [ ] Test components render
-- [ ] Test components use design tokens
+- [ ] Test components respect design tokens
 
-**Study:** DECISIONS.md D006
-**Verify:** Shadcn components work, follow design tokens
+**Requires:** Tailwind CSS configured, Design Token System
+**Study:** specs/DECISIONS.md D006
+**Verify:** Button renders, uses design token colors
 
 ---
 
-### P1.9: Create Template Library Structure
+### Create Template Library Structure
+Shadcn-style template system for sections and components.
+
 - [ ] Create templates/ directory
 - [ ] Create templates/sections/
 - [ ] Create templates/components/
-- [ ] Create scripts/ directory
-- [ ] Create scripts/add-section.sh (copy section template)
-- [ ] Create scripts/add-component.sh (copy component template)
+- [ ] Create scripts/add-section.sh
+- [ ] Create scripts/add-component.sh
 - [ ] Make scripts executable
-- [ ] Test script copies template correctly
+- [ ] Test script copies template to src/
 
-**Study:** DECISIONS.md D009
-**Verify:** `./scripts/add-section.sh test` copies template
+**Requires:** Shadcn UI installed
+**Study:** specs/DECISIONS.md D009
+**Verify:** `./scripts/add-section.sh hero` copies template
 
 ---
 
-### P1.10: Create Spec Structure
-- [ ] Create specs/ directory
-- [ ] Create specs/README.md (catalog)
+### Create Spec Structure
+Directory structure for spec library.
+
+- [ ] Create specs/ directory (in builder/, not base/)
+- [ ] Create specs/README.md (entry point, catalog)
 - [ ] Create specs/design-systems/
 - [ ] Create specs/sections/
 - [ ] Create specs/components/
-- [ ] Create spec-shop/ directory (for generated specs)
-- [ ] Document spec format in specs/README.md
+- [ ] Create spec-shop/ directory (staging for generated specs)
+- [ ] Document spec format in README.md
 
-**Study:** REQUIREMENTS.md FR006, ARCHITECTURE.md (Spec Structure Template)
-**Verify:** Directory structure matches architecture
+**Requires:** None (can be done anytime)
+**Study:** specs/ARCHITECTURE.md (Spec Library Philosophy)
+**Verify:** `ls specs/` shows expected structure
 
 ---
 
-## Pending - Phase 2: First Templates (Medium Priority)
+## Pending - Phase 2: First Templates
 
-### P2.1: Build Hero Centered Template
+Build actual templates using the foundation. **Do not start until Phase 1 is complete.**
+
+---
+
+### Build Hero Centered Template
+Full-height hero with centered content.
+
 - [ ] Write specs/sections/hero-centered.md
 - [ ] Create HeroCentered.tsx in templates/sections/
-- [ ] Implement component:
-  - Use design tokens
-  - Accept content prop
-  - Responsive (mobile, tablet, desktop)
-  - Accessible (WCAG AA)
-- [ ] Add to dev/hero.tsx for preview
+- [ ] Use design tokens, accept content prop
+- [ ] Make responsive (mobile, tablet, desktop)
+- [ ] Add to routes/dev/hero.tsx for preview
 - [ ] Test variations
-- [ ] Commit when complete
 
-**Study:** specs/sections/hero-centered.md (to be written)
-**Verify:** /dev/hero shows HeroCentered, uses tokens, responsive
+**Requires:** Phase 1 complete (Tailwind, Tokens, Shadcn, Templates structure)
+**Study:** specs/sections/hero-centered.md (write first)
+**Verify:** /dev/hero shows hero, responsive, uses tokens
 
 ---
 
-### P2.2: Build Features Grid Template
+### Build Features Grid Template
+Grid layout for feature highlights.
+
 - [ ] Write specs/sections/features-grid.md
 - [ ] Create FeaturesGrid.tsx
-- [ ] Implement:
-  - 3-column and 4-column variants
-  - Icons (Lucide React)
-  - Responsive grid
-  - Card variants (elevated, bordered, minimal)
-- [ ] Add to dev/features.tsx
-- [ ] Test variations
-- [ ] Commit when complete
+- [ ] 3-column and 4-column variants
+- [ ] Icons via Lucide React
+- [ ] Card variants (elevated, bordered, minimal)
+- [ ] Add to routes/dev/features.tsx
 
-**Study:** specs/sections/features-grid.md (to be written)
-**Verify:** /dev/features shows grid, columns work, responsive
+**Requires:** Phase 1 complete
+**Study:** specs/sections/features-grid.md (write first)
+**Verify:** /dev/features shows grid, responsive
 
 ---
 
-### P2.3: Build Footer Template
+### Build Footer Template
+Site footer with variants.
+
 - [ ] Write specs/sections/footer.md
 - [ ] Create Footer.tsx
-- [ ] Implement:
-  - Simple variant (copyright only)
-  - Multi-column variant (links, social)
-  - Newsletter variant (signup form)
-- [ ] Add to dev/footer.tsx
-- [ ] Test variations
-- [ ] Commit when complete
+- [ ] Simple, multi-column, newsletter variants
+- [ ] Add to routes/dev/footer.tsx
 
-**Study:** specs/sections/footer.md (to be written)
-**Verify:** /dev/footer shows footer, variants work
+**Requires:** Phase 1 complete
+**Study:** specs/sections/footer.md (write first)
+**Verify:** /dev/footer shows footer variants
 
 ---
 
-## Pending - Phase 3: Spec Library (Low Priority)
+## Pending - Phase 3: Spec Library
 
-### P3.1: Write Design System Specs
+Grow the spec library. **Do after Phase 2 proves the system works.**
+
+---
+
+### Write Design System Specs
+Generic design system specifications.
+
 - [ ] brutalist-design.md
 - [ ] glassmorphism.md
 - [ ] minimalism.md
 - [ ] neon-effects.md
 
-**Study:** ARCHITECTURE.md (Spec Structure Template)
-**Verify:** Specs follow format, are generic
+**Requires:** Spec structure exists
+**Study:** specs/ARCHITECTURE.md (Spec Structure Template)
+**Verify:** Specs are generic (no customer details), follow format
 
 ---
 
-### P3.2: Write Section Specs
-- [ ] hero-centered.md (covered in P2.1)
+### Write Section Specs
+Specs for common landing page sections.
+
 - [ ] hero-split.md
 - [ ] services-layout.md
 - [ ] contact-form.md
 - [ ] testimonials.md
 - [ ] cta-section.md
 
-**Verify:** All sections have specs
+**Requires:** Spec structure exists
+**Verify:** Specs follow format
 
 ---
 
-### P3.3: Write Component Specs
+### Write Component Specs
+Specs for reusable components.
+
 - [ ] button.md
 - [ ] card.md
 - [ ] form.md
 - [ ] nav.md
 
-**Verify:** All components have specs
+**Requires:** Spec structure exists
+**Verify:** Specs follow format
 
 ---
 
@@ -268,44 +274,22 @@
 
 ## Notes
 
-### From Phase 1 Planning
-- User confirmed: Simple landing pages (1-3 pages max)
-- User confirmed: Hybrid approach (bash assembly + Ralph customization)
-- User confirmed: Full features over token minimization
-- User confirmed: SPA framework (React/Vite)
+### From Planning
+- Simple landing pages (1-3 pages max)
+- Hybrid approach (bash assembly + Ralph customization)
+- Full features over token minimization
+- SPA framework (React/Vite)
 
-### Decision to Document
-- When to isolate: Not preemptively, only when user says "I don't like X" or "X has a bug"
-- Preview granularity: One route with all states (e.g., /dev/button shows all button states)
-- First template: Will be decided by Template Builder Ralph (likely Hero Centered)
-- Spec approval: Manual by Poyraz
+### Decisions Made
+- Isolate only when user says "I don't like X" or "X has a bug"
+- One dev route shows all states of a component
+- Spec approval is manual by Poyraz
 
 ### Open Questions
-- How to propagate BASE updates to existing client projects? (Future)
-- Should we version the BASE? (Future)
-- Automated screenshot testing? (Future, after manual works)
+- How to propagate BASE updates to existing client projects?
+- Should we version the BASE?
+- Automated screenshot testing?
 
 ---
 
-## Ralph Loop Instructions
-
-**For next Template Builder Ralph:**
-
-1. Read TODO.md (this file)
-2. Pick ONE task from "Pending - Phase 1" (highest priority)
-3. Read "Study" specs mentioned in task
-4. Implement
-5. Run validation (as specified in "Verify")
-6. If pass:
-   - Git commit with descriptive message
-   - Update this TODO.md (move to Completed)
-7. If fail:
-   - Add to Failed/Blocked with reason
-8. Exit
-
-**Current highest priority:** P1.3 (Set Up Tailwind CSS)
-
----
-
-**Last updated:** 2026-01-26 by Template Builder Ralph
-**Next task:** P1.3 - Set Up Tailwind CSS
+**Last updated:** 2026-01-26

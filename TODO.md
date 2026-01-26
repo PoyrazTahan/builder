@@ -5,7 +5,7 @@
 
 ---
 
-## Completed (5)
+## Completed (6)
 
 - [x] Document philosophy and architecture - Template Builder (2026-01-26)
   - Created PHILOSOPHY.md
@@ -44,19 +44,18 @@
   - Created .gitignore
   - Verified: bun install succeeds, 172 packages installed
 
+- [x] P1.2: Configure Vite + TanStack Router - Template Builder (2026-01-26)
+  - Created vite.config.ts with TanStack Router plugin (before React plugin)
+  - Created tsconfig.json and tsconfig.node.json with proper config
+  - Created src/routes/__root.tsx and src/routes/index.tsx
+  - Created src/main.tsx and index.html
+  - Verified: routeTree.gen.ts auto-generates on dev server start
+  - Verified: typecheck passes, build succeeds
+  - Verified: Adding new route triggers auto-regeneration
+
 ---
 
 ## Pending - Phase 1: Foundation (High Priority)
-
-### P1.2: Configure Vite + TanStack Router
-- [ ] Create vite.config.ts
-- [ ] Add TanStack Router Vite plugin
-- [ ] Configure TypeScript for TanStack Router
-- [ ] Create tsconfig.json
-- [ ] Test auto-generation of routeTree.gen.ts
-
-**Study:** DECISIONS.md D002, D003
-**Verify:** Creating routes/test.tsx auto-generates route
 
 ---
 
@@ -304,9 +303,9 @@
    - Add to Failed/Blocked with reason
 8. Exit
 
-**Current highest priority:** P1.2 (Configure Vite + TanStack Router)
+**Current highest priority:** P1.3 (Set Up Tailwind CSS)
 
 ---
 
 **Last updated:** 2026-01-26 by Template Builder Ralph
-**Next task:** P1.2 - Configure Vite + TanStack Router
+**Next task:** P1.3 - Set Up Tailwind CSS

@@ -87,16 +87,16 @@ flowchart TB
     BASE2 ==>|used by| INNER
     SPECS ==>|guides| SPECS2
 
-    style OUTER fill:#e3f2fd
-    style INNER fill:#e8f5e9
-    style TB fill:#1976d2,color:#fff
-    style ARCH fill:#388e3c,color:#fff
-    style R1 fill:#66bb6a,color:#fff
-    style R2 fill:#66bb6a,color:#fff
-    style R3 fill:#66bb6a,color:#fff
-    style SB fill:#ffa726,color:#fff
-    style SHOP fill:#fff3e0
-    style SHOP2 fill:#fff3e0
+    style OUTER fill:#1a237e,stroke:#5c6bc0,color:#fff
+    style INNER fill:#1b5e20,stroke:#66bb6a,color:#fff
+    style TB fill:#3949ab,color:#fff,stroke:#7986cb
+    style ARCH fill:#2e7d32,color:#fff,stroke:#66bb6a
+    style R1 fill:#43a047,color:#fff,stroke:#81c784
+    style R2 fill:#43a047,color:#fff,stroke:#81c784
+    style R3 fill:#43a047,color:#fff,stroke:#81c784
+    style SB fill:#f57c00,color:#fff,stroke:#ffb74d
+    style SHOP fill:#4e342e,stroke:#a1887f,color:#fff
+    style SHOP2 fill:#4e342e,stroke:#a1887f,color:#fff
 ```
 
 ---
@@ -119,7 +119,7 @@ sequenceDiagram
     A->>S: Check for cyberpunk spec
     S-->>A: Not found
 
-    rect rgb(255, 243, 224)
+    rect rgb(78, 52, 46)
         Note over A,SS: Spec Generation (when needed)
         A->>SB: Generate cyberpunk spec
         SB->>S: Read similar specs
@@ -131,7 +131,7 @@ sequenceDiagram
     A->>T: Create TODO tasks
     A->>R1: Spawn (fresh context)
 
-    rect rgb(200, 230, 201)
+    rect rgb(27, 94, 32)
         Note over R1,G: Ralph #1 Lifecycle
         R1->>T: Read (5 done, 4 pending)
         R1->>S: Read cyberpunk spec
@@ -144,7 +144,7 @@ sequenceDiagram
 
     A->>R2: Spawn (fresh context)
 
-    rect rgb(200, 230, 201)
+    rect rgb(27, 94, 32)
         Note over R2,G: Ralph #2 Lifecycle
         R2->>T: Read (6 done, 3 pending)
         R2->>S: Read next spec
@@ -190,9 +190,9 @@ flowchart LR
 
     TASK --> RALPH[Implementer Ralph]
 
-    style SAVE fill:#fff3e0
-    style USEDIRECT fill:#a5d6a7
-    style APPROVE fill:#90caf9
+    style SAVE fill:#4e342e,stroke:#a1887f,color:#fff
+    style USEDIRECT fill:#2e7d32,stroke:#66bb6a,color:#fff
+    style APPROVE fill:#1565c0,stroke:#64b5f6,color:#fff
 ```
 
 ---
@@ -245,9 +245,9 @@ flowchart TB
     R2 x--x R3
     R1 x--x R3
 
-    style R1 fill:#66bb6a,color:#fff
-    style R2 fill:#66bb6a,color:#fff
-    style R3 fill:#66bb6a,color:#fff
+    style R1 fill:#43a047,color:#fff,stroke:#81c784
+    style R2 fill:#43a047,color:#fff,stroke:#81c784
+    style R3 fill:#43a047,color:#fff,stroke:#81c784
 ```
 
 ---
@@ -280,10 +280,10 @@ flowchart TB
     SPECS -->|guides| ARCH
     SPECS -->|guides| RALPH
 
-    style ARCH fill:#388e3c,color:#fff
-    style RALPH fill:#66bb6a,color:#fff
-    style SPEC fill:#ffa726,color:#fff
-    style TEMPLATE fill:#1976d2,color:#fff
+    style ARCH fill:#2e7d32,color:#fff,stroke:#66bb6a
+    style RALPH fill:#43a047,color:#fff,stroke:#81c784
+    style SPEC fill:#f57c00,color:#fff,stroke:#ffb74d
+    style TEMPLATE fill:#3949ab,color:#fff,stroke:#7986cb
 ```
 
 ---

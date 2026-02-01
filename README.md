@@ -102,6 +102,7 @@ Landing Pages (output)
 **Goal:** Build BASE project structure
 
 **Tasks:**
+
 - [x] Document philosophy and architecture
 - [ ] Set up Vite + Bun + TanStack Router
 - [ ] Create development isolation routes
@@ -119,7 +120,7 @@ Landing Pages (output)
 
 ```
 /builder
-├── README.md                  # This file (navigation)
+├── README.md                  # This file (navigation)ƒ
 ├── PHILOSOPHY.md              # Guiding principles (READ FIRST)
 ├── ARCHITECTURE.md            # System details
 ├── TODO.md                    # Current tasks + notes
@@ -168,16 +169,16 @@ From [PHILOSOPHY.md](./specs/PHILOSOPHY.md):
 
 ## Tech Stack
 
-| Component | Choice | Why |
-|-----------|--------|-----|
-| Package Manager | Bun | 20x faster, binary lockfile |
-| Bundler | Vite | TanStack Router plugin |
-| Framework | React + TypeScript | LLM-familiar, type safety |
-| Routing | TanStack Router | File-based, type-safe |
-| Styling | Tailwind CSS | Utility-first, design tokens |
-| Components | Shadcn UI | Copy-paste, LLM can modify |
-| State | (Deferred) | Add when needed |
-| Data Fetching | (Deferred) | Add when needed |
+| Component       | Choice             | Why                          |
+| --------------- | ------------------ | ---------------------------- |
+| Package Manager | Bun                | 20x faster, binary lockfile  |
+| Bundler         | Vite               | TanStack Router plugin       |
+| Framework       | React + TypeScript | LLM-familiar, type safety    |
+| Routing         | TanStack Router    | File-based, type-safe        |
+| Styling         | Tailwind CSS       | Utility-first, design tokens |
+| Components      | Shadcn UI          | Copy-paste, LLM can modify   |
+| State           | (Deferred)         | Add when needed              |
+| Data Fetching   | (Deferred)         | Add when needed              |
 
 **See [DECISIONS.md](./specs/DECISIONS.md) for rationale**
 
@@ -275,6 +276,7 @@ bun run build
 ✅ Documentation complete
 
 **Validate:**
+
 ```bash
 bun install  # Succeeds
 bun run dev  # Server starts
@@ -293,6 +295,7 @@ bun run dev  # Server starts
 ## Version History
 
 **v1.0** (2026-01-26)
+
 - Initial documentation
 - Philosophy and architecture defined
 - Tech stack decided
